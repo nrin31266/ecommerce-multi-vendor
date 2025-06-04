@@ -85,6 +85,11 @@ fun SellerOrderCardItem(
 
             itemShow.map {
                 OrderItem(
+                    onNavigate = {
+                        navController?.navigate(CustomerRoutes.ProductDetailScreen.withPath(
+                            it.product.id
+                        ))
+                    },
                     orderItem = it,
                     extraContent = {
                         if(!it.isRated && sellerOrder.status == SELLER_ORDER_STATUS.COMPLETED){

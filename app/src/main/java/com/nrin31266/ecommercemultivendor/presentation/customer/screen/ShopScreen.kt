@@ -49,10 +49,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import com.nrin31266.ecommercemultivendor.R
-import com.nrin31266.ecommercemultivendor.domain.dto.SellerDto
 import com.nrin31266.ecommercemultivendor.presentation.components.ProductItem
 import com.nrin31266.ecommercemultivendor.presentation.components.purchased.EmptySection
-import com.nrin31266.ecommercemultivendor.presentation.components.rating.RatingCardItem
 import com.nrin31266.ecommercemultivendor.presentation.customer.viewmodel.ShopViewModel
 import com.nrin31266.ecommercemultivendor.presentation.nav.CustomerRoutes
 import com.nrin31266.ecommercemultivendor.presentation.utils.ButtonSize

@@ -5,16 +5,13 @@ import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.nrin31266.ecommercemultivendor.common.AuthPreferences
+
 import com.nrin31266.ecommercemultivendor.common.ResultState
 import com.nrin31266.ecommercemultivendor.common.constant.PRICE_FILTER
 import com.nrin31266.ecommercemultivendor.common.constant.RATING_FILTER
 import com.nrin31266.ecommercemultivendor.common.constant.SORT_PRODUCTS
 import com.nrin31266.ecommercemultivendor.domain.dto.ProductDto
-import com.nrin31266.ecommercemultivendor.domain.usecase.auth.SendEmailOtpUseCase
-import com.nrin31266.ecommercemultivendor.domain.usecase.auth.UserLoginUseCase
-import com.nrin31266.ecommercemultivendor.domain.usecase.auth.UserSignupUseCase
-import com.nrin31266.ecommercemultivendor.domain.usecase.auth.VerifyTokenUseCase
+
 import com.nrin31266.ecommercemultivendor.domain.usecase.products.GetProductUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -132,6 +129,7 @@ class ProductsViewModel @Inject constructor(
 
     fun loadMoreProducts() {
         Log.d("ProductsViewModel", "loadMoreProducts")
+        if(state.value.isLoading) return
         if (state.value.isLoadMoreLoading || state.value.lastPage) return
         viewModelScope.launch {
             getProductUseCase(

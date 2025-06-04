@@ -1,6 +1,7 @@
 package com.nrin31266.ecommercemultivendor.presentation.components.purchased
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,7 +28,8 @@ import com.nrin31266.ecommercemultivendor.domain.dto.OrderItemDto
 @Composable
 fun OrderItem(
     orderItem: OrderItemDto,
-    extraContent: (@Composable () -> Unit)? = null
+    extraContent: (@Composable () -> Unit)? = null,
+    onNavigate: () -> Unit = {  } // Default empty function to avoid nullability issues
 ) {
     val product = orderItem.product
     val subProduct = orderItem.subProduct
@@ -43,7 +45,9 @@ fun OrderItem(
                    .width(90.dp)
                    .height(90.dp)
                    .border(1.dp, Color.LightGray, RoundedCornerShape(4.dp))
-                   .clip(RoundedCornerShape(4.dp))
+                   .clip(RoundedCornerShape(4.dp)).clickable {
+                       onNavigate()
+                   }
            )
            Column(
                modifier = Modifier.weight(1f),
