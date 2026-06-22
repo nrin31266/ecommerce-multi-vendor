@@ -1,0 +1,8 @@
+package com.vanrin05.app.domain;
+
+public enum HOME_CATEGORY_SECTION {
+    ELECTRIC_CATEGORY,
+    MEN_CATEGORY,
+    WOMEN_CATEGORY,
+    HOME_FURNITURE_CATEGORY
+}

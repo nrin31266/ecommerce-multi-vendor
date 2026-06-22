@@ -1,0 +1,68 @@
+spring:
+#  jackson:
+#    serialization:
+#      WRITE_DATES_AS_TIMESTAMPS: false
+  application:
+    name: ecommerce-multivendor
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ecommerce-multivendor
+    password: root
+    username: root
+  jpa:
+#    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: abc0905440632@gmail.com
+    password: "wqrn fgrf wmvn vipx"
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  kafka:
+    bootstrap-servers: localhost:9094
+    listener:
+      ack-mode: manual
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: main
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.vanrin05.event"
+
+
+server:
+  servlet:
+    context-path: /
+  port: 8080
+
+security:
+  jwt:
+    secretKey: ${SECURITY_JWT_SECRET_KEY}
+    header: "Authorization"
+
+vnpay:
+  tmn-code: PBR8SGZ0
+  hash-secret: ${VNP_HASH_SECRET}
+  url: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html
+  return-url: https://d7b7-117-3-0-140.ngrok-free.app/vnpay/return
+
+payment:
+  return_payment_success_url: http://localhost:5173/payment-success
+  return_payment_cancel_url: http://localhost:5173/payment-cancel
+
+
