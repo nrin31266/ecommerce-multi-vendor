@@ -28,7 +28,6 @@ Dự án gồm 3 thành phần chạy độc lập trong một monorepo:
 - [Luồng đặt hàng (Order flow)](#luồng-đặt-hàng-order-flow)
 - [Tổng hợp API endpoints](#tổng-hợp-api-endpoints)
 - [Dữ liệu mẫu (Seed data)](#dữ-liệu-mẫu-seed-data)
-- [Lưu ý bảo mật](#lưu-ý-bảo-mật)
 
 ---
 
@@ -102,6 +101,9 @@ docker network create ecmv1        # tạo network external 1 lần
 docker compose up -d
 
 # 2. Chạy backend (cần các biến môi trường, xem mục Backend)
+#    Tham khảo .env.example ở thư mục gốc rồi export các biến cần thiết:
+export MYSQL_USERNAME=root MYSQL_PASSWORD=root
+export MAIL_USERNAME="<gmail-cua-ban>" MAIL_PASSWORD="<gmail-app-password>"
 export SECURITY_JWT_SECRET_KEY="<chuoi-bi-mat-dai-toi-thieu-32-ky-tu>"
 export VNP_HASH_SECRET="<vnpay-hash-secret>"
 ./mvnw spring-boot:run
@@ -151,19 +153,26 @@ Các giá trị quan trọng:
 |------|----------|---------|
 | `server.port` | `8080` | Cổng API |
 | `spring.datasource.url` | `jdbc:mysql://localhost:3306/ecommerce-multivendor` | MySQL |
-| `spring.datasource.username/password` | `root` / `root` | Khớp với `docker-compose.yml` |
+| `spring.datasource.username/password` | `${MYSQL_USERNAME:root}` / `${MYSQL_PASSWORD:root}` | Mặc định `root`, khớp `docker-compose.yml` |
 | `spring.kafka.bootstrap-servers` | `localhost:9094` | Kafka listener EXTERNAL |
-| `spring.mail.*` | SMTP Gmail | **Nên thay bằng biến môi trường** (xem [Bảo mật](#lưu-ý-bảo-mật)) |
+| `spring.mail.username/password` | `${MAIL_USERNAME}` / `${MAIL_PASSWORD}` | **Bắt buộc** (SMTP Gmail, không có default) |
 | `security.jwt.secretKey` | `${SECURITY_JWT_SECRET_KEY}` | **Bắt buộc** đặt biến môi trường |
 | `vnpay.hash-secret` | `${VNP_HASH_SECRET}` | **Bắt buộc** nếu dùng VNPay |
 | `vnpay.return-url` | URL ngrok | Đổi sang domain/ngrok của bạn |
 | `payment.return_payment_success_url` | `http://localhost:5173/payment-success` | URL FE sau thanh toán |
 
-Biến môi trường cần có trước khi chạy:
+Biến môi trường cần có trước khi chạy (xem mẫu tại [`.env.example`](.env.example)):
 ```bash
-export SECURITY_JWT_SECRET_KEY="..."   # bắt buộc
-export VNP_HASH_SECRET="..."           # nếu dùng VNPay
+export MYSQL_USERNAME=root            # mặc định root nếu bỏ trống
+export MYSQL_PASSWORD=root            # mặc định root nếu bỏ trống
+export MAIL_USERNAME="..."            # bắt buộc (gửi email OTP)
+export MAIL_PASSWORD="..."            # bắt buộc (Gmail app password)
+export SECURITY_JWT_SECRET_KEY="..."  # bắt buộc
+export VNP_HASH_SECRET="..."          # nếu dùng VNPay
 ```
+
+> Các credential được nạp từ biến môi trường (không hard-code trong `application.yml`).
+> File `.env` thực tế đã được liệt kê trong `.gitignore` nên sẽ không bị commit.
 
 ### Hạ tầng với Docker Compose (`backend/docker-compose.yml`)
 Bao gồm **MySQL** (`:3306`) và **Kafka** (`:9092/9093/9094`, chế độ KRaft).
