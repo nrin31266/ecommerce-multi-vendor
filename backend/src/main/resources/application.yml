@@ -1,33 +1,33 @@
 spring:
-#  jackson:
-#    serialization:
-#      WRITE_DATES_AS_TIMESTAMPS: false
   application:
     name: ecommerce-multivendor
+
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/ecommerce-multivendor
-    password: root
-    username: root
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:root}
+
   jpa:
-#    show-sql: true
     hibernate:
       ddl-auto: update
     properties:
       hibernate:
         format_sql: true
     open-in-view: true
+
   mail:
     host: smtp.gmail.com
     port: 587
-    username: abc0905440632@gmail.com
-    password: "wqrn fgrf wmvn vipx"
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
     properties:
       mail:
         smtp:
           auth: true
           starttls:
             enable: true
+
   kafka:
     bootstrap-servers: localhost:9094
     listener:
@@ -44,7 +44,6 @@ spring:
       properties:
         spring.json.trusted.packages: "com.vanrin05.event"
 
-
 server:
   servlet:
     context-path: /
@@ -53,7 +52,7 @@ server:
 security:
   jwt:
     secretKey: ${SECURITY_JWT_SECRET_KEY}
-    header: "Authorization"
+    header: Authorization
 
 vnpay:
   tmn-code: PBR8SGZ0
@@ -64,5 +63,3 @@ vnpay:
 payment:
   return_payment_success_url: http://localhost:5173/payment-success
   return_payment_cancel_url: http://localhost:5173/payment-cancel
-
-

@@ -348,18 +348,3 @@ Khi chạy backend lần đầu, `configuration/LoadDatabase.java` seed sẵn:
 Vì đăng nhập dùng OTP qua email, hãy dùng hộp thư tạm như [yopmail.com](https://yopmail.com)
 để nhận OTP cho các tài khoản `*@yopmail.com` (hoặc cấu hình SMTP riêng).
 
----
-
-## Lưu ý bảo mật
-
-> ⚠️ Repository hiện đang commit một số thông tin nhạy cảm cần xử lý trước khi
-> đưa lên môi trường thật:
-
-- `backend/src/main/resources/application.yml` chứa **mật khẩu SMTP/App password Gmail**
-  và mật khẩu MySQL ở dạng plaintext. Hãy chuyển sang **biến môi trường** và
-  thu hồi (revoke) các credential đã lộ.
-- `SECURITY_JWT_SECRET_KEY` và `VNP_HASH_SECRET` phải được cấp qua biến môi trường,
-  không hard-code.
-- `google-services.json` (Firebase) không nên commit; mỗi dev tự cấu hình.
-- `ddl-auto: update` tiện cho dev nhưng **không khuyến nghị cho production**
-  (nên dùng migration như Flyway/Liquibase).
